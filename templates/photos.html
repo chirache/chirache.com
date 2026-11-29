@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block page_title %}
+    Photos – {{ super() }}
+{% endblock %}
+
+{% block content %}
+    <h1 class="font-mono">Photos</h1>
+
+    {% set cf_base = "https://media.chirache.com/cdn-cgi/image/" %}
+    {% set cf_options = "format=auto,metadata=keep,onerror=redirect" %}
+
+    <div class="not-prose grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+        {% for photo in page.extra.photos %}
+            <button
+                type="button"
+                aria-label="Enlarge photograph: {{ photo.alt }}"
+                aria-haspopup="dialog"
+                class="cursor-zoom-in overflow-hidden rounded-sm focus:outline-hidden focus-visible:ring-2 focus-visible:ring-gray-500"
+                data-photo-trigger
+                data-full="{{ cf_base }}{{ cf_options }},width=1800,height=1800,quality=85/photos/{{ photo.file }}"
+                data-location="{{ photo.location }}"
+                data-date="{{ photo.date | date(format='%-d %b %Y') }}"
+                data-camera="{{ photo.camera }}"
+                data-focal="{{ photo.focal }}"
+                data-aperture="{{ photo.aperture }}"
+                data-exposure="{{ photo.exposure }}"
+            >
+                <img
+                    src="{{ cf_base }}{{ cf_options }},width=800,height=600,quality=80/photos/{{ photo.file }}"
+                    alt="{{ photo.alt }}"
+                    loading="lazy"
+                    decoding="async"
+                    class="aspect-4/3 w-full object-cover motion-safe:transition-transform motion-safe:hover:scale-102"
+                />
+            </button>
+        {% endfor %}
+    </div>
+
+    <dialog
+        id="lightbox"
+        aria-label="Enlarged photograph"
+        class="not-prose m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-black/80 backdrop:backdrop-blur-xs"
+    >
+        <div
+            id="lightbox-container"
+            class="flex h-full items-center-safe justify-center overflow-auto p-4 sm:p-8"
+        >
+            <div class="relative flex max-w-5xl min-w-0 flex-col overflow-hidden rounded-md">
+                <button
+                    type="button"
+                    id="lightbox-close"
+                    aria-label="Close"
+                    class="absolute top-3 right-3 z-10 flex size-9 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-black/85 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-white"
+                >
+                    <svg
+                        class="w-5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        aria-hidden="true"
+                    >
+                        <path stroke-linecap="round" d="M6 18L18 6M6 6L18 18" />
+                    </svg>
+                </button>
+
+                <img
+                    id="lightbox-image"
+                    alt=""
+                    class="max-h-[calc(88dvh-3.25rem)] w-auto max-w-full object-contain"
+                />
+
+                <div
+                    class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 bg-white px-4 py-2.5 font-mono text-xs text-black contain-inline-size dark:bg-gray-800 dark:text-white"
+                >
+                    <div id="lightbox-location-date"></div>
+                    <div
+                        id="lightbox-camera-settings"
+                        class="text-gray-700 dark:text-gray-400"
+                    ></div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+        {
+            const dialog = document.getElementById("lightbox");
+            const container = document.getElementById("lightbox-container");
+            const closeButton = document.getElementById("lightbox-close");
+            const image = document.getElementById("lightbox-image");
+            const locationDate = document.getElementById("lightbox-location-date");
+            const cameraSettings = document.getElementById("lightbox-camera-settings");
+
+            document.querySelectorAll("[data-photo-trigger]").forEach((btn) => {
+                btn.addEventListener("click", async () => {
+                    const { full, location, date, camera, focal, aperture, exposure } = btn.dataset;
+
+                    image.src = full;
+                    image.alt = btn.querySelector("img").alt;
+
+                    try {
+                        await image.decode();
+                    } catch (error) {
+                        console.error(error);
+                        return;
+                    }
+
+                    locationDate.textContent = [location, date].join(" · ");
+                    cameraSettings.textContent = [camera, focal, aperture, exposure].join(" · ");
+
+                    dialog.showModal();
+                });
+            });
+
+            closeButton.addEventListener("click", () => dialog.close());
+
+            container.addEventListener("click", (e) => {
+                if (e.target === container) dialog.close();
+            });
+
+            dialog.addEventListener("close", () => {
+                image.removeAttribute("src");
+            });
+        }
+    </script>
+{% endblock content %}

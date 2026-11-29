@@ -1,10 +1,11 @@
 {% extends "base.html" %}
+
 {% block content %}
     <h1 class="font-mono">Welcome.</h1>
 
     <div class="flex items-center space-x-10">
         <img
-            class="hidden h-36 w-36 rounded-full ring-2 ring-gray-300 lg:block dark:ring-gray-500"
+            class="hidden h-36 w-36 rounded-full ring-2 ring-gray-300 md:block dark:ring-gray-500"
             src="{{ get_url(path='/images/me.jpeg', cachebust=true) }}"
             alt="Photo of me"
         />
@@ -21,12 +22,15 @@
             </p>
 
             <p>
-                I am primarily interested in the theoretical foundations of cryptography, as well as
-                other areas at the intersection of mathematics and computer science, such as
-                computability and computational complexity.
+                I am broadly interested in the theoretical foundations of cryptography, and I have
+                worked on post-quantum key exchange and computable analysis. Outside of that, I have
+                recently gotten into photography.
             </p>
 
-            <p>This is my personal website, where I share some of my projects and academic work.</p>
+            <p>
+                This is my personal website, where I share some of my projects, photos, and academic
+                work.
+            </p>
         </div>
     </div>
 {% endblock %}
