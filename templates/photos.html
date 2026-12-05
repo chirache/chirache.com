@@ -7,8 +7,7 @@
 {% block content %}
     <h1 class="font-mono">Photos</h1>
 
-    {% set cf_base = "https://media.chirache.com/cdn-cgi/image/" %}
-    {% set cf_options = "format=auto,metadata=keep,onerror=redirect" %}
+    {% set media_base = "https://media.chirache.com/photos" %}
 
     <div class="not-prose grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
         {% for photo in page.extra.photos %}
@@ -18,7 +17,7 @@
                 aria-haspopup="dialog"
                 class="cursor-zoom-in overflow-hidden rounded-sm focus:outline-hidden focus-visible:ring-2 focus-visible:ring-gray-500"
                 data-photo-trigger
-                data-full="{{ cf_base }}{{ cf_options }},width=1800,height=1800,quality=85/photos/{{ photo.file }}"
+                data-large="{{ media_base }}/large/{{ photo.file }}"
                 data-location="{{ photo.location }}"
                 data-date="{{ photo.date | date(format='%-d %b %Y') }}"
                 data-camera="{{ photo.camera }}"
@@ -27,7 +26,7 @@
                 data-exposure="{{ photo.exposure }}"
             >
                 <img
-                    src="{{ cf_base }}{{ cf_options }},width=800,height=600,quality=80/photos/{{ photo.file }}"
+                    src="{{ media_base }}/thumbnails/{{ photo.file }}"
                     alt="{{ photo.alt }}"
                     loading="lazy"
                     decoding="async"
@@ -95,9 +94,10 @@
 
             document.querySelectorAll("[data-photo-trigger]").forEach((btn) => {
                 btn.addEventListener("click", async () => {
-                    const { full, location, date, camera, focal, aperture, exposure } = btn.dataset;
+                    const { large, location, date, camera, focal, aperture, exposure } =
+                        btn.dataset;
 
-                    image.src = full;
+                    image.src = large;
                     image.alt = btn.querySelector("img").alt;
 
                     try {

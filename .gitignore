@@ -1,6 +1,6 @@
 .DS_Store
-node_modules
-public
-static/tailwind/
-static/fonts/
-static/katex/
+node_modules/
+/public/
+/static/tailwind/
+/static/fonts/
+/static/katex/

@@ -1,5 +1,8 @@
 {
     "name": "chirache.com",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
     "scripts": {
         "assets": "bash ./scripts/copy-assets.sh",
         "css": "npx @tailwindcss/cli -i ./theme/input.css -o ./static/tailwind/output.css",
@@ -24,6 +27,7 @@
     "allowScripts": {
         "@parcel/watcher": true,
         "esbuild": true,
-        "workerd": true
+        "workerd": true,
+        "fsevents": true
     }
 }

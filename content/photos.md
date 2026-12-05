@@ -13,7 +13,7 @@ exposure = "1/2000"
 
 [[extra.photos]]
 file = "Vue_Grand_Col.jpg"
-alt = "Dark ridges beneath a pink and blue evening sky seen from Grand Col"
+alt = "Ridges beneath an evening sky seen from Grand Col"
 location = "From Grand Col"
 date = 2026-08-08
 camera = "Nikon D750"
@@ -28,7 +28,7 @@ location = "Olympiades"
 date = 2026-10-30
 camera = "Nikon D750"
 focal = "35 mm"
-aperture = "f/2.0"
+aperture = "f/2"
 exposure = "1/60"
 
 [[extra.photos]]
@@ -53,7 +53,7 @@ exposure = "1/1600"
 
 [[extra.photos]]
 file = "Vue_Grande_Sassiere.jpg"
-alt = "Glaciers, rugged peaks, and turquoise lakes beneath a cloudy sky, seen from the Aiguille de la Grande Sassière"
+alt = "Glaciers, peaks, and lakes beneath a cloudy sky, seen from the Aiguille de la Grande Sassière"
 location = "From the Aiguille de la Grande Sassière"
 date = 2026-08-10
 camera = "Nikon D750"
